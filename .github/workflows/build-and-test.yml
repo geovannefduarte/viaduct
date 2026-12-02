@@ -201,7 +201,7 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Check core
-        run: ./gradlew -p core check --scan --continue -PtestJavaVersion=${{ matrix.java }}
+        run: ./gradlew :gradle-plugins:common:test :gradle-plugins:conventions:test --no-build-cache --rerun --scan --continue -PtestJavaVersion=${{ matrix.java }}
         shell: bash
 
       - name: Report test results
